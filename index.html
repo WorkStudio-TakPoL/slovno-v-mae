@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Словно в мае, кофейня-кондитерская во Владимире (демо-версия сайта)</title>
+<meta name="description" content="Демо-версия сайта кофейни «Словно в мае»: соберите коробочку макаронс, посмотрите меню, адрес и часы работы.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://workstudio-takpol.github.io/slovno-v-mae/">
+<meta property="og:title" content="Словно в мае, кофейня-кондитерская во Владимире">
+<meta property="og:description" content="Демо-версия сайта: соберите коробочку макаронс, посмотрите меню, адрес и часы работы">
+<meta property="og:image" content="https://workstudio-takpol.github.io/slovno-v-mae/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8a8a55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238a8a55'/%3E%3Cpath d='M6 14c0-5 4-8 10-8s10 3 10 8z' fill='%23f4eee0'/%3E%3Cpath d='M7 15h18v3H7z' fill='%239c1f3c'/%3E%3Cpath d='M6 19h20c0 4-4 6-10 6S6 23 6 19z' fill='%23f4eee0'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/tenor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Tenor;font-display:swap;src:url(assets/tenor-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Tenor;font-display:swap;src:url(assets/tenor-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Text;font-weight:100 900;font-display:swap;src:url(assets/text-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Text;font-weight:100 900;font-display:swap;src:url(assets/text-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--olive:#8a8a55;--deep:#34351d;--ink:#26271a;--stone:#f4eee0;--stone-2:#e7dfcc;--soft:#5d5d42;--cherry:#9c1f3c;--pad:clamp(20px,4.4vw,72px);--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}ul{list-style:none;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--stone);color:var(--ink);font:400 1.0625rem/1.55 Text,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}canvas.on{opacity:1}
+h2{font:400 clamp(2.5rem,5.2vw,5rem)/1.04 Tenor,serif;letter-spacing:-.015em;text-wrap:balance}
+.demo{background:var(--deep);color:#d9d7bd;font-size:.875rem;line-height:1.4;padding:8px var(--pad);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;background:var(--deep);color:var(--stone);font-weight:500;text-decoration:none;text-align:center;transition:background-color .15s var(--e),transform .12s var(--e)}
+.btn:hover{background:#1f2010}.btn:active{transform:scale(.98)}
+.btn.q{background:none;box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}.btn.q:hover{background:rgba(38,39,26,.1)}
+
+.hero{position:relative;height:calc(100svh - 36px);min-height:600px;overflow:hidden;background:var(--olive);cursor:grab}
+.hero header{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding:16px var(--pad)}
+.hero header a{text-decoration:none;padding:12px 0;font-weight:500}.hero nav{display:flex;gap:28px;margin-right:auto}.hero nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.lead{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:24px 64px;padding:clamp(20px,4.6vh,56px) var(--pad) 0;pointer-events:none}.lead>*{pointer-events:auto}
+.lead p{font:400 clamp(1.75rem,3.1vw,3rem)/1.14 Tenor,serif;letter-spacing:-.01em;max-width:21ch;text-wrap:balance}
+.lead div{display:grid;gap:12px;justify-items:end;text-align:right}.state{font-weight:500;padding:8px 0}
+.lead .acts,.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(24px,4vw,64px);padding:0 var(--pad)}
+.pick{padding:clamp(80px,14vh,152px) 0}
+.pick p{max-width:46ch;margin:20px 0 32px;color:var(--soft)}
+#fl{display:flex;flex-wrap:wrap;gap:8px}
+#fl button,#in button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px 8px 10px;border:0;border-radius:10px;background:var(--stone-2);color:inherit;font:inherit;cursor:pointer;transition:background-color .15s var(--e)}#fl button:hover,#in button:hover{background:#dad0b8}
+#fl i,#in i{flex:none;width:26px;height:20px;border-radius:12px/9px;background:linear-gradient(var(--a) 0 39%,var(--b) 39% 61%,var(--a) 61%);box-shadow:inset 0 0 0 1px rgba(38,39,26,.14)}
+.pack{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.stage{position:relative;flex:1;min-height:260px;margin:0 -24px}
+.size{align-self:flex-start;display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--stone-2)}.size button{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:none;color:inherit;font:500 1rem/1 Text,sans-serif;cursor:pointer}.size button[aria-pressed=true]{background:var(--deep);color:var(--stone)}
+#in{display:flex;flex-wrap:wrap;gap:4px;min-height:44px}#in button{min-height:36px;padding:4px 10px;font-size:.9375rem;background:none;box-shadow:inset 0 0 0 1px rgba(38,39,26,.2)}#in i{width:20px;height:15px}#in span{font-size:1.2rem;line-height:1}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0 12px;font-weight:500}.sum b{font:400 2.25rem/1 Tenor,serif;font-variant-numeric:tabular-nums}
+#send[aria-disabled=true]{background:var(--stone-2);color:var(--soft);cursor:not-allowed}
+.note{font-size:.9375rem;color:var(--soft);margin-top:12px;white-space:pre-line}
+
+.stone{position:relative;height:clamp(460px,92vh,900px);overflow:hidden;background:#cfc6b2;touch-action:pan-y}
+.herit{display:grid;grid-template-columns:1.3fr 1fr;gap:24px clamp(32px,8vw,128px);padding:clamp(48px,8vh,88px) var(--pad) clamp(72px,14vh,144px)}
+.herit p{font:400 clamp(1.4rem,2.3vw,2.1rem)/1.3 Tenor,serif;text-wrap:pretty}.herit p+p{font:inherit;align-self:end;max-width:36ch}.herit b{font-weight:500;white-space:nowrap}
+
+.menu{background:var(--deep);color:var(--stone);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(40px,9vw,152px);padding:clamp(80px,14vh,152px) var(--pad)}
+.menu h2{grid-column:1/-1;margin-bottom:clamp(32px,6vh,64px)}
+#tabs{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:sticky;top:32px;align-self:start}
+#tabs button{min-height:52px;padding:4px 0;border:0;background:none;color:#a7a784;font:400 clamp(1.5rem,2.2vw,2.1rem)/1.1 Tenor,serif;cursor:pointer;white-space:nowrap;transition:color .2s var(--e),transform .35s var(--e)}#tabs button:hover{color:var(--stone)}#tabs button[aria-selected=true]{color:var(--stone);transform:translateX(16px)}
+#tabs button[aria-selected=true]::before{content:"";position:absolute;margin:.42em 0 0 -20px;width:10px;height:10px;border-radius:50%;background:#e2657f}
+#tabs :focus-visible,.menu :focus-visible{outline-color:#f0a3b3}
+#list{perspective:900px;min-height:0}#list li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(244,238,224,.16);font-size:1.125rem;transform-origin:50% 0}#list b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.say{padding:clamp(96px,20vh,220px) var(--pad)}
+.say p{font:400 clamp(1.9rem,4.3vw,4.1rem)/1.2 Tenor,serif;letter-spacing:-.012em;max-width:24em;text-wrap:pretty}.say em{font-style:normal;color:var(--cherry);white-space:nowrap}
+.txt{display:inline-block;margin-top:32px;padding:12px 0;font-weight:500;text-underline-offset:.3em}
+
+.where{background:var(--olive);color:#1a1b10;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,7vw,112px);align-items:end;padding:clamp(64px,10vh,112px) var(--pad) 0;overflow:hidden}
+.where>div:first-child{padding-bottom:clamp(64px,10vh,112px)}
+address{font-style:normal;display:grid;gap:8px;margin:28px 0 20px}address b{font:400 1.7rem/1.2 Tenor,serif}address a{padding:11px 0;font-weight:500;justify-self:start}
+.where p{max-width:44ch;margin-bottom:28px}.where .btn.q{color:inherit}
+.map{position:relative;height:clamp(460px,78vh,760px);background:var(--stone-2);clip-path:inset(0 round 999px 999px 0 0)}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:var(--deep);color:#c9c7a8;font-size:.9375rem;padding:32px var(--pad)}footer p{max-width:70ch}
+.bar{display:none}
+@media(max-width:900px){
+ .hero header{justify-content:flex-end}.hero nav{display:none}
+ .lead{flex-direction:column;padding-top:4px}.lead div{justify-items:start;text-align:left;width:100%}.lead .acts{flex-wrap:nowrap}.acts .btn{flex:1 1 auto;padding:12px 16px;white-space:nowrap}.lead p{font-size:min(1.7rem,7.05vw)}.lead div{gap:4px}
+ .box,.herit,.menu,.where{grid-template-columns:minmax(0,1fr)}
+ .pick{padding:80px 0 0;min-width:0}.pick p{margin:16px 0 24px}.pick #fl{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:6px;justify-items:start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}#fl button{white-space:nowrap}
+ .pack{position:relative;height:auto;padding:16px 0 80px}.stage{height:min(72vw,440px);flex:none;margin:0 calc(-1*var(--pad))}
+ .stone{height:520px}
+ #tabs{flex-direction:row;position:static;overflow-x:auto;margin:0 calc(-1*var(--pad)) 16px;padding:4px var(--pad);gap:24px;scrollbar-width:none}#tabs button[aria-selected=true]{transform:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}#tabs button::before{display:none}
+ .where>div:first-child{padding-bottom:0}.map{height:440px}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--stone);box-shadow:0 -1px 0 rgba(38,39,26,.14);transform:translateY(110%);transition:transform .3s var(--e);padding-bottom:env(safe-area-inset-bottom)}.bar[data-on=true]{transform:none}.bar a{display:grid;place-items:center;min-height:60px;font-weight:500;text-decoration:none}.bar a+a{background:var(--deep);color:var(--stone)}footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nog{display:none}.no3d .nog{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:9%;font:400 min(17vw,34vh)/.92 Tenor,serif;color:var(--stone)}.no3d .hero{cursor:auto}.no3d .stage{display:none}.no3d .stone{height:auto;padding:clamp(56px,10vh,112px) var(--pad);background:var(--stone-2)}.no3d .stone::after{content:"Наследие";display:block;font:400 min(18vw,15rem)/1 Tenor,serif;color:var(--soft)}
+@media(min-width:901px) and (max-height:760px){.lead{padding-top:4px}.lead div{display:flex;flex-direction:row-reverse;align-items:center;gap:20px}}
+main{overflow-x:clip}
+@media(max-width:560px){.hero{height:calc(100svh - 56px)}}
+</style>
+</head>
+<body>
+<p class="demo">Демо-версия, это неофициальный сайт. Цены и часы взяты с Яндекс Карт</p>
+<main>
+<div class="hero" data-hero>
+  <canvas id="may" aria-hidden="true"></canvas>
+  <h1 class="vh">Словно в мае, кофейня-кондитерская во Владимире</h1>
+  <div class="nog" aria-hidden="true">Словно<br>в мае</div>
+  <header><nav aria-label="Разделы"><a href="#box">Макаронс</a><a href="#menu">Меню</a><a href="#where">Адрес</a></nav><a href="tel:+79209003235">+7 920 900-32-35</a></header>
+  <div class="lead">
+    <p>Кофейня-кондитерская на&nbsp;Большой Московской</p>
+    <div><div class="acts"><a class="btn" href="#box">Собрать коробочку</a><a class="btn q" href="#menu">Меню</a></div><span class="state" data-status></span></div>
+  </div>
+</div>
+
+<section class="box" id="box">
+  <div class="pick">
+    <h2>Соберите свою коробочку</h2>
+    <p>Нажимайте на&nbsp;вкусы, и&nbsp;макаронс лягут в&nbsp;коробку. Набор вкусов каждый день разный, поэтому кофейня подтвердит, что сейчас есть в&nbsp;витрине.</p>
+    <ul id="fl"></ul>
+  </div>
+  <div class="pack">
+    <div class="size" id="sz" role="group" aria-label="Размер коробки"><button type="button" data-n="4" aria-pressed="true">4 штуки</button><button type="button" data-n="8" aria-pressed="false">8 штук</button></div>
+    <div class="stage" aria-hidden="true"><canvas id="box3d"></canvas></div>
+    <ul id="in" aria-label="В коробке"></ul>
+    <div class="sum"><span id="cnt" aria-live="polite"></span><b id="tot"></b></div>
+    <a class="btn" id="send" href="https://t.me/+79209003235" target="_blank" rel="noopener"></a>
+    <p class="note" id="nt">Кнопка скопирует состав коробки и&nbsp;откроет Telegram кофейни. Останется вставить текст и&nbsp;отправить</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="vh">Десерт «Наследие»</h2>
+  <div class="stone" aria-hidden="true"><canvas id="stone"></canvas></div>
+  <div class="herit"><p>Белокаменный Владимир в&nbsp;тарелке: десерт с&nbsp;резьбой, как на&nbsp;стенах древних соборов, <b>480&nbsp;₽</b></p><p>К&nbsp;нему есть авторский латте с&nbsp;тем&nbsp;же именем, тоже <b>480&nbsp;₽</b></p></div>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Меню</h2>
+  <div role="tablist" aria-label="Разделы меню" id="tabs"></div>
+  <ul id="list" role="tabpanel" aria-live="polite"></ul>
+</section>
+
+<section class="say">
+  <h2 class="vh">Отзывы</h2>
+  <p id="read">Рейтинг <em>5,0</em> на Яндекс Картах по 780 оценкам и награда «Хорошее место 2026». Еду похвалили <em>453</em> раза из 480, десерты <em>381</em> из 405, атмосферу <em>189</em> из 193, интерьер <em>119</em> из 120, веранду <em>51</em> из 58.</p>
+  <a class="txt" href="https://yandex.ru/maps/org/207550067774/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс Картах</a>
+</section>
+
+<section class="where" id="where">
+  <div>
+    <h2>Заходите</h2>
+    <address><b>Владимир, Большая Московская улица, 19</b><span>По будням и в воскресенье с 9:00 до 20:00, в субботу до 21:00</span><a href="tel:+79209003235">+7 920 900-32-35</a></address>
+    <p>Есть веранда и&nbsp;Wi-Fi, можно прийти с&nbsp;собакой или кошкой. Кофе и&nbsp;десерты собирают с&nbsp;собой, торты делают по&nbsp;предзаказу.</p>
+    <div class="acts"><a class="btn" href="https://yandex.ru/maps/org/207550067774/" target="_blank" rel="noopener">Построить маршрут</a><a class="btn q" href="https://t.me/+79209003235" target="_blank" rel="noopener">Написать в Telegram</a></div>
+  </div>
+  <div class="map" data-map="https://yandex.ru/map-widget/v1/?ll=40.403831%2C56.12838&mode=search&oid=207550067774&ol=biz&z=17"></div>
+</section>
+</main>
+<footer><p>Демо-сайт подготовил Арсений, чтобы показать, как может выглядеть сайт кофейни. Он не принадлежит «Словно в мае» и скрыт от поисковиков</p></footer>
+<div class="bar" data-bar id="bar"><a href="tel:+79209003235">Позвонить</a><a href="https://t.me/+79209003235" target="_blank" rel="noopener">Telegram</a></div>
+<script defer src="assets/app.js"></script>
+</body>
+</html>
